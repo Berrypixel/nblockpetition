@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>N Block Hostel Petition</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    button {
+      background: #1f6feb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #154db1;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #eef1f4;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 4px;
+    }
+    .count {
+      font-weight: bold;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Petition to Retain N Block Hostel</h1>
+  <p>
+    We request the hostel management to include <b>N Block</b>
+    for the next academic year hostel allocation.
+  </p>
+
+  <input type="text" id="name" placeholder="Student Name" required>
+  <input type="text" id="reg" placeholder="Register Number" required>
+  <input type="text" id="room" placeholder="Room Number" required>
+
+  <button onclick="signPetition()">Sign Petition</button>
+
+  <div class="count" id="count"></div>
+  <ul id="list"></ul>
+</div>
+
+<script>
+  let signatures = JSON.parse(localStorage.getItem("nblock")) || [];
+
+  function render() {
+    const list = document.getElementById("list");
+    const count = document.getElementById("count");
+    list.innerHTML = "";
+    signatures.forEach(s => {
+      const li = document.createElement("li");
+      li.textContent = `${s.name} | ${s.reg} | Room ${s.room}`;
+      list.appendChild(li);
+    });
+    count.textContent = `Total Signatures: ${signatures.length}`;
+  }
+
+  function signPetition() {
+    const name = document.getElementById("name").value.trim();
+    const reg = document.getElementById("reg").value.trim();
+    const room = document.getElementById("room").value.trim();
+
+    if (!name || !reg || !room) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    signatures.push({ name, reg, room });
+    localStorage.setItem("nblock", JSON.stringify(signatures));
+    render();
+
+    document.getElementById("name").value = "";
+    document.getElementById("reg").value = "";
+    document.getElementById("room").value = "";
+  }
+
+  render();
+</script>
+
+</body>
+</html>
